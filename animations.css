@@ -1,0 +1,214 @@
+/* =============================================
+   BIODIESEL SIMULATION - ANIMATIONS CSS
+   ============================================= */
+
+/* ===== LIQUID WAVE EFFECT ===== */
+@keyframes liquidWave {
+  0%,100% { d: path("M22,0 Q50,8 86,0 L86,10 Q50,18 22,10 Z"); }
+  50%      { d: path("M22,0 Q50,-8 86,0 L86,10 Q50,2 22,10 Z"); }
+}
+
+/* ===== BUBBLE RISE ANIMATION ===== */
+@keyframes bubbleRise {
+  0%   { transform: translateY(0) scale(1); opacity: 0.8; }
+  50%  { transform: translateY(-40px) scale(1.1); opacity: 0.6; }
+  100% { transform: translateY(-90px) scale(0.3); opacity: 0; }
+}
+
+@keyframes bubbleSway {
+  0%,100% { margin-left: 0; }
+  33%     { margin-left: -6px; }
+  66%     { margin-left: 6px; }
+}
+
+/* ===== FILTER PARTICLES ===== */
+@keyframes dirtFade {
+  0%   { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0); }
+}
+
+/* ===== PIPE LIQUID FLOW ===== */
+@keyframes pipeFlow {
+  0%   { stroke-dashoffset: 100; }
+  100% { stroke-dashoffset: 0; }
+}
+
+/* ===== REACTOR GLOW PULSE ===== */
+@keyframes glowPulse {
+  0%,100% { stop-opacity: 0; }
+  50%     { stop-opacity: 0.3; }
+}
+
+/* ===== SWIRL ANIMATION ===== */
+@keyframes swirlRotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ===== SEPARATION LAYER FORM ===== */
+@keyframes layerForm {
+  from { height: 0; opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ===== CONFETTI SPIN ===== */
+@keyframes confettiSpin {
+  0%   { transform: rotate(0deg) scale(1); }
+  100% { transform: rotate(360deg) scale(0.5); }
+}
+
+/* ===== STAGE TRANSITION ===== */
+@keyframes stageTransition {
+  0%  { opacity: 0; transform: translateX(60px); }
+  100%{ opacity: 1; transform: translateX(0); }
+}
+
+/* ===== PROGRESS BAR STRIPE ===== */
+@keyframes progressStripe {
+  0%   { background-position: 0 0; }
+  100% { background-position: 60px 0; }
+}
+
+.progress-stripe {
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(255,255,255,0.15) 0px,
+    rgba(255,255,255,0.15) 10px,
+    transparent 10px,
+    transparent 20px
+  );
+  background-size: 60px 100%;
+  animation: progressStripe 1s linear infinite;
+}
+
+/* ===== SPARKLE ===== */
+@keyframes sparkle {
+  0%,100% { opacity: 0; transform: scale(0) rotate(0deg); }
+  50%     { opacity: 1; transform: scale(1) rotate(180deg); }
+}
+
+.sparkle {
+  position: absolute;
+  pointer-events: none;
+  animation: sparkle 1s ease-in-out infinite;
+}
+
+/* ===== WATER RIPPLE ===== */
+@keyframes ripple {
+  0%   { transform: scale(0); opacity: 0.8; }
+  100% { transform: scale(3); opacity: 0; }
+}
+
+.ripple-effect {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid #D4A017;
+  pointer-events: none;
+  animation: ripple 0.8s ease-out forwards;
+}
+
+/* ===== JELLO EFFECT FOR BUTTONS ===== */
+@keyframes jello {
+  0%,100% { transform: scale(1,1); }
+  30%     { transform: scale(1.25, 0.75); }
+  40%     { transform: scale(0.75, 1.25); }
+  50%     { transform: scale(1.15, 0.85); }
+  65%     { transform: scale(0.95, 1.05); }
+  75%     { transform: scale(1.05, 0.95); }
+}
+.jello-anim { animation: jello 0.6s ease forwards; }
+
+/* ===== FLOAT IN ===== */
+@keyframes floatIn {
+  from { opacity: 0; transform: translateY(30px) scale(0.8); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.float-in { animation: floatIn 0.6s cubic-bezier(0.34,1.56,0.64,1) forwards; }
+
+/* ===== SCALE PULSE ===== */
+@keyframes scalePulse {
+  0%,100% { transform: scale(1); }
+  50%     { transform: scale(1.06); }
+}
+.scale-pulse { animation: scalePulse 1.5s ease-in-out infinite; }
+
+/* ===== EQUIPMENT HIT ===== */
+@keyframes equipHit {
+  0%   { filter: brightness(1) drop-shadow(0 4px 12px rgba(0,0,0,0.15)); }
+  50%  { filter: brightness(1.4) drop-shadow(0 4px 20px rgba(255,220,0,0.6)); }
+  100% { filter: brightness(1) drop-shadow(0 4px 12px rgba(0,0,0,0.15)); }
+}
+.equipment-hit { animation: equipHit 0.5s ease forwards; }
+
+/* ===== LOADING SPINNER ===== */
+@keyframes spinnerSpin {
+  to { transform: rotate(360deg); }
+}
+.spinner {
+  width: 24px;
+  height: 24px;
+  border: 3px solid rgba(255,255,255,0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spinnerSpin 0.8s linear infinite;
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+/* ===== GLASS SHINE ON TANKS ===== */
+.glass-shine {
+  pointer-events: none;
+}
+@keyframes shineMove {
+  from { transform: translateX(-100%) rotate(20deg); }
+  to   { transform: translateX(300%) rotate(20deg); }
+}
+.glass-shine rect {
+  animation: shineMove 3s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+/* ===== SUCCESS FLASH ===== */
+@keyframes successFlash {
+  0%,100% { background-color: white; }
+  50%     { background-color: #E8F5E9; }
+}
+.success-flash { animation: successFlash 0.5s ease 2; }
+
+/* ===== MOLECULE BOUNCE ===== */
+@keyframes moleculeBounce {
+  0%,100% { transform: translate(var(--tx, 0), var(--ty, 0)); }
+  50%     { transform: translate(calc(var(--tx)*-0.5), calc(var(--ty)*-0.5)); }
+}
+.molecule {
+  position: absolute;
+  font-size: 0.8rem;
+  pointer-events: none;
+  animation: moleculeBounce 2s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+/* ===== NOTIFICATION POP ===== */
+@keyframes notifPop {
+  0%   { transform: translate(-50%, 100%) scale(0.8); opacity: 0; }
+  60%  { transform: translate(-50%, -8px) scale(1.05); opacity: 1; }
+  100% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+}
+.notif-pop { animation: notifPop 0.5s cubic-bezier(0.34,1.56,0.64,1) forwards; }
+
+/* ===== PIPE LIQUID STREAM (SVG animated) ===== */
+.pipe-liquid {
+  stroke-dasharray: 200;
+  stroke-dashoffset: 200;
+  transition: stroke-dashoffset 1s linear;
+}
+.pipe-liquid.flowing { stroke-dashoffset: 0; }
+
+/* ===== TANK FILL ANIMATION ===== */
+@keyframes tankFillUp {
+  from { height: 0; }
+  to   { /* height set by JS */ }
+}
